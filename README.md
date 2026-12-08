@@ -20,7 +20,7 @@ O workflow `.github/workflows/deploy.yml` cria o KV, publica o Worker e grava o 
    - `CLOUDFLARE_ACCOUNT_ID` = o Account ID
    - `MCP_SECRET` = um texto aleatório com 24+ caracteres, só letras/números (anote: ele faz parte da URL)
 3. **Rodar** — aba *Actions → Deploy no Cloudflare → Run workflow*. O resumo da execução mostra a URL base.
-4. **Conectar** — no Claude, adicione o conector personalizado com `https://imagem-mcp.SEU-USUARIO.workers.dev/MCP_SECRET/mcp`.
+4. **Conectar** — no Claude, adicione o conector personalizado com `https://imagem.senembi.com/MCP_SECRET/mcp`.
 
 Se o deploy falhar por permissão, edite o token na Cloudflare e adicione *Account → Workers AI → Edit*.
 
@@ -37,10 +37,10 @@ npx wrangler deploy
 
 Para gerar um segredo: `openssl rand -hex 24`.
 
-O deploy mostra a URL, ex.: `https://imagem-mcp.SEU-USUARIO.workers.dev`. As rotas ficam:
+O deploy mostra a URL, ex.: `https://imagem.senembi.com`. As rotas ficam:
 
-- Página de upload: `https://imagem-mcp.SEU-USUARIO.workers.dev/SEGREDO/`
-- Endpoint MCP: `https://imagem-mcp.SEU-USUARIO.workers.dev/SEGREDO/mcp`
+- Página de upload: `https://imagem.senembi.com/SEGREDO/`
+- Endpoint MCP: `https://imagem.senembi.com/SEGREDO/mcp`
 
 ## Conectar ao Claude
 Configurações → Conectores → **Adicionar conector personalizado** → cole a URL do endpoint MCP. Depois ative o conector no chat.
@@ -54,7 +54,7 @@ Os resultados chegam como link (válido por 24 h). O id do resultado pode ser ed
 
 ## Teste rápido sem o Claude
 ```bash
-URL=https://imagem-mcp.SEU-USUARIO.workers.dev/SEGREDO/mcp
+URL=https://imagem.senembi.com/SEGREDO/mcp
 curl -s $URL -H 'content-type: application/json' \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 curl -s $URL -H 'content-type: application/json' \
